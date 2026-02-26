@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PixelAI — Melhoria de Imagens com IA</title>
+<title>PixelAI â€” Melhoria de Imagens com IA</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -325,6 +325,13 @@
   }
   .method-badge.ai { background: rgba(124,111,247,0.15); color: var(--accent2); border: 1px solid rgba(124,111,247,0.3); }
   .method-badge.local { background: rgba(74,222,128,0.1); color: var(--success); border: 1px solid rgba(74,222,128,0.3); }
+  .pipeline-text {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.45;
+    word-break: break-word;
+  }
 
   /* Download */
   .download-btn {
@@ -387,33 +394,33 @@
 <body>
 
 <header>
-  <div class="logo">✨</div>
+  <div class="logo">âœ¨</div>
   <h1>Pixel<span>AI</span></h1>
-  <span class="badge">GRÁTIS</span>
+  <span class="badge">GRÃTIS</span>
   <p>Powered by Hugging Face + PIL</p>
 </header>
 
 <main>
   <div class="hero">
-    <h2>Melhore suas imagens<br>com <em>Inteligência Artificial</em></h2>
-    <p>Aumente a resolução, nitidez e qualidade de qualquer imagem usando modelos de IA gratuitos.</p>
+    <h2>Melhore suas imagens<br>com <em>InteligÃªncia Artificial</em></h2>
+    <p>Aumente a resoluÃ§Ã£o, nitidez e qualidade de qualquer imagem usando modelos de IA gratuitos.</p>
   </div>
 
   <div class="info-box">
-    🤖 <strong>Modelo de IA:</strong> Usa o modelo <strong>Swin2SR</strong> via Hugging Face (gratuito, sem necessidade de API key) para super-resolução por IA. Se o modelo estiver carregando, aplica aprimoramento local avançado com LANCZOS + filtros de nitidez e contraste.
+    ðŸ¤– <strong>Modelo de IA:</strong> Usa o modelo <strong>Swin2SR</strong> via Hugging Face (gratuito, sem necessidade de API key) para super-resoluÃ§Ã£o por IA. Se o modelo estiver carregando, aplica aprimoramento local avanÃ§ado com LANCZOS + filtros de nitidez e contraste.
   </div>
 
   <!-- Upload -->
   <div class="upload-card" id="uploadCard">
     <input type="file" id="fileInput" accept="image/*">
-    <div class="upload-icon">🖼️</div>
+    <div class="upload-icon">ðŸ–¼ï¸</div>
     <h3>Arraste uma imagem aqui</h3>
-    <p>ou clique para selecionar • PNG, JPG, JPEG, WEBP, BMP • Máx 16MB</p>
+    <p>ou clique para selecionar â€¢ PNG, JPG, JPEG, WEBP, BMP â€¢ MÃ¡x 16MB</p>
   </div>
 
   <!-- Preview -->
   <div class="preview-section" id="previewSection">
-    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">📎 Imagem selecionada</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">ðŸ“Ž Imagem selecionada</p>
     <img id="previewImg" class="preview-img" src="" alt="Preview">
     <p id="previewInfo" style="font-size:13px;color:var(--muted);margin-top:10px;"></p>
   </div>
@@ -423,24 +430,24 @@
     <div class="control-card">
       <label>Escala de aumento</label>
       <div class="option-group">
-        <button class="opt-btn" data-group="scale" data-value="2">2×</button>
-        <button class="opt-btn active" data-group="scale" data-value="2" id="scale2Btn">2× (Padrão)</button>
-        <button class="opt-btn" data-group="scale" data-value="3">3×</button>
-        <button class="opt-btn" data-group="scale" data-value="4">4×</button>
+        <button class="opt-btn" data-group="scale" data-value="2">2Ã—</button>
+        <button class="opt-btn active" data-group="scale" data-value="2" id="scale2Btn">2Ã— (PadrÃ£o)</button>
+        <button class="opt-btn" data-group="scale" data-value="3">3Ã—</button>
+        <button class="opt-btn" data-group="scale" data-value="4">4Ã—</button>
       </div>
     </div>
 
     <div class="control-card">
-      <label>Nível de aprimoramento</label>
+      <label>NÃ­vel de aprimoramento</label>
       <div class="option-group">
         <button class="opt-btn" data-group="enhancement" data-value="light">Suave</button>
-        <button class="opt-btn active" data-group="enhancement" data-value="medium">Médio</button>
+        <button class="opt-btn active" data-group="enhancement" data-value="medium">MÃ©dio</button>
         <button class="opt-btn" data-group="enhancement" data-value="strong">Forte</button>
       </div>
     </div>
 
     <div class="control-card">
-      <label>Super-resolução por IA</label>
+      <label>Super-resoluÃ§Ã£o por IA</label>
       <div class="toggle-row">
         <span style="font-size:14px;color:var(--muted);">Usar modelo Swin2SR (HuggingFace)</span>
         <div class="toggle on" id="aiToggle"></div>
@@ -449,7 +456,7 @@
   </div>
 
   <button class="enhance-btn" id="enhanceBtn" disabled>
-    ✨ Melhorar Imagem com IA
+    âœ¨ Melhorar Imagem com IA
   </button>
 
   <!-- Progress -->
@@ -458,9 +465,9 @@
     <p style="font-size:16px;font-weight:600;" id="progressText">Processando imagem...</p>
     <p style="color:var(--muted);font-size:13px;margin-top:6px;">Isso pode levar alguns segundos</p>
     <div class="progress-steps">
-      <span class="step-pill active" id="step1">📤 Enviando</span>
-      <span class="step-pill" id="step2">🤖 IA processando</span>
-      <span class="step-pill" id="step3">✅ Finalizando</span>
+      <span class="step-pill active" id="step1">ðŸ“¤ Enviando</span>
+      <span class="step-pill" id="step2">ðŸ¤– IA processando</span>
+      <span class="step-pill" id="step3">âœ… Finalizando</span>
     </div>
   </div>
 
@@ -468,12 +475,12 @@
 
   <!-- Results -->
   <div class="results-section" id="resultsSection">
-    <h3>🎉 Resultado</h3>
+    <h3>ðŸŽ‰ Resultado</h3>
 
     <div class="comparison-wrapper">
       <div class="comparison-header">
         <div class="comp-label">Original</div>
-        <div class="comp-label enhanced">✨ Aprimorada com IA</div>
+        <div class="comp-label enhanced">âœ¨ Aprimorada com IA</div>
       </div>
       <div class="comparison-images">
         <div class="comp-img-wrap">
@@ -487,21 +494,22 @@
 
     <div class="stats-row">
       <div class="stat-card">
-        <div class="label">Resolução original</div>
-        <div class="value" id="originalSize">—</div>
+        <div class="label">ResoluÃ§Ã£o original</div>
+        <div class="value" id="originalSize">â€”</div>
       </div>
       <div class="stat-card">
-        <div class="label">Nova resolução</div>
-        <div class="value accent" id="enhancedSize">—</div>
+        <div class="label">Nova resoluÃ§Ã£o</div>
+        <div class="value accent" id="enhancedSize">â€”</div>
       </div>
       <div class="stat-card">
-        <div class="label">Método usado</div>
-        <div class="value" id="methodBadge">—</div>
+        <div class="label">MÃ©todo usado</div>
+        <div class="value" id="methodBadge">â€”</div>
+        <div class="pipeline-text" id="pipelineText">Pipeline: â€”</div>
       </div>
     </div>
 
     <a class="download-btn" id="downloadBtn" href="#" download>
-      ⬇️ Baixar imagem aprimorada
+      â¬‡ï¸ Baixar imagem aprimorada
     </a>
   </div>
 </main>
@@ -563,7 +571,7 @@
 
   function handleFile(file) {
     if (!file.type.startsWith('image/')) {
-      showError('Por favor, selecione um arquivo de imagem válido.');
+      showError('Por favor, selecione um arquivo de imagem vÃ¡lido.');
       return;
     }
     selectedFile = file;
@@ -572,7 +580,7 @@
       previewImg.src = e.target.result;
       const img = new Image();
       img.onload = () => {
-        previewInfo.textContent = `📐 ${img.width}×${img.height}px • 📦 ${(file.size / 1024).toFixed(0)}KB • ${file.name}`;
+        previewInfo.textContent = `ðŸ“ ${img.width}Ã—${img.height}px â€¢ ðŸ“¦ ${(file.size / 1024).toFixed(0)}KB â€¢ ${file.name}`;
       };
       img.src = e.target.result;
     };
@@ -622,7 +630,7 @@
       }, 600);
 
     } catch (err) {
-      showError('Erro de conexão. Verifique se o servidor está rodando.');
+      showError('Erro de conexÃ£o. Verifique se o servidor estÃ¡ rodando.');
       progressSection.classList.remove('visible');
       enhanceBtn.disabled = false;
     }
@@ -644,8 +652,16 @@
     document.getElementById('enhancedSize').textContent = data.enhanced_size;
 
     const methodEl = document.getElementById('methodBadge');
-    const isAI = data.method.includes('ai') || data.method.includes('hugging');
-    methodEl.innerHTML = `<span class="method-badge ${isAI ? 'ai' : 'local'}">${isAI ? '🤖 IA (Swin2SR)' : '⚡ Local (LANCZOS)'}</span>`;
+    const pipelineEl = document.getElementById('pipelineText');
+    const rawMethod = (data.method || '').toLowerCase();
+    const isAI = rawMethod.includes('ai') || rawMethod.includes('hugging') || rawMethod.includes('realesrgan') || rawMethod.includes('swin2sr');
+    const methodLabel = rawMethod.includes('realesrgan')
+      ? 'IA Local (Real-ESRGAN)'
+      : (rawMethod.includes('swin2sr') || rawMethod.includes('hf_'))
+        ? 'IA Online (Swin2SR)'
+        : 'Local (Pillow)';
+    methodEl.innerHTML = `<span class="method-badge ${isAI ? 'ai' : 'local'}">${methodLabel}</span>`;
+    if (pipelineEl) pipelineEl.textContent = `Pipeline: ${data.method || 'não informado'}`;
 
     const dlBtn = document.getElementById('downloadBtn');
     dlBtn.href = `/download/${data.download_name}`;
@@ -656,9 +672,10 @@
   }
 
   function showError(msg) {
-    errorMsg.textContent = '❌ ' + msg;
+    errorMsg.textContent = 'âŒ ' + msg;
     errorMsg.classList.add('visible');
   }
 </script>
 </body>
 </html>
+
